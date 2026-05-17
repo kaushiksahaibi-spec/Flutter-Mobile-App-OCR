@@ -1,0 +1,40 @@
+{
+  "sharpness": {
+    "enabled": false,
+    "minimum": 4500
+  },
+  "motion": {
+    "enabled": false,
+    "accelStdMax": 0.45
+  },
+  "ocrFresh": {
+    "enabled": false,
+    "maxAgeMs": 4000
+  },
+  "english": {
+    "enabled": true,
+    "minTrimmedLength": 2,
+    "requireLatinLetters": true
+  },
+  "union": {
+    "enabled": false,
+    "minCoverPercent": 5
+  },
+  "center": {
+    "enabled": false,
+    "maxDeltaNormX": 0.3,
+    "maxDeltaNormY": 0.34
+  },
+  "stability": {
+    "enabled": false,
+    "consecutiveGoodFrames": 1,
+    "armedDelayMs": 0
+  },
+  "streamOcrScheduler": {
+    "warmupMinIntervalMs": 130,
+    "warmupWindowMs": 4000,
+    "focusKickDelayMs": 220
+  },
+  "streamOcrMinIntervalMs": 280,
+  "preCaptureLogEveryNFrames": 18
+}
