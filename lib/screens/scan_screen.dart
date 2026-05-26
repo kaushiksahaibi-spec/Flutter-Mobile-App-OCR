@@ -14,7 +14,10 @@ import 'package:label_scanner/services/auto_capture_config.dart';
 import 'package:label_scanner/services/auto_capture_diagnostics.dart';
 import 'package:label_scanner/services/auto_capture_gate.dart';
 import 'package:label_scanner/services/camera_mlkit_input.dart';
+import 'package:label_scanner/models/product_match_result.dart';
 import 'package:label_scanner/services/label_parser.dart';
+import 'package:label_scanner/services/ocr_raw_text_builder.dart';
+import 'package:label_scanner/services/product_match_service.dart';
 import 'package:label_scanner/widgets/label_read_dialog_body.dart';
 
 /// Android emulators usually expose the laptop webcam on the **front** camera;
@@ -670,6 +673,10 @@ class _ScanScreenState extends State<ScanScreen> {
       return;
     }
 
+    debugPrint('══════════════════════════════════════════════════════');
+    debugPrint('[OCR RAW TEXT]- Capture ${fromAuto ? "(auto)" : "(manual)"} — starting OCR pipeline');
+    debugPrint('══════════════════════════════════════════════════════');
+
     await _stopStream();
 
     try {
@@ -684,6 +691,23 @@ class _ScanScreenState extends State<ScanScreen> {
       final recognized = await _recognizer!.processImage(input);
       final mapped = await OcrLabelMapper.mapToFields(recognized, path);
       final fields = mapped.fields;
+      final extendedRaw = OcrRawTextBuilder.build(recognized);
+
+      // ── OCR raw-text log ─────────────────────────────────────────────
+      debugPrint('------------------------------------------------------');
+      debugPrint('[OCR RAW TEXT]- Length : ${extendedRaw.length} chars');
+      debugPrint('[OCR RAW TEXT]- Content: "$extendedRaw"');
+      debugPrint('------------------------------------------------------');
+
+      ProductMatchResult? catalogMatch;
+      String? catalogMatchError;
+      try {
+        catalogMatch =
+            await ProductMatchService.instance.findBestMatch(extendedRaw);
+      } catch (e, st) {
+        catalogMatchError = e.toString();
+        debugPrint('[Confidance Label%]- ProductMatchService error: $e\n$st');
+      }
 
       if (!mounted) {
         return;
@@ -699,7 +723,9 @@ class _ScanScreenState extends State<ScanScreen> {
               imageWidth: mapped.imageWidth,
               imageHeight: mapped.imageHeight,
               productRect: fields.productBoundingBox,
-              rawOcrText: recognized.text,
+              rawOcrText: extendedRaw,
+              productMatch: catalogMatch,
+              productMatchError: catalogMatchError,
             ),
           ),
           actions: [

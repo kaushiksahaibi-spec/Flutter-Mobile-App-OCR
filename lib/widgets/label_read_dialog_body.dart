@@ -3,6 +3,8 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:label_scanner/models/product_match_result.dart';
+import 'package:label_scanner/widgets/product_match_panel.dart';
 
 /// Scrollable body for the post-capture label dialog: optional preview + full text.
 ///
@@ -16,6 +18,9 @@ class LabelReadDialogBody extends StatelessWidget {
     required this.rawOcrText,
     this.productRect,
     this.showCapturedPreview = true,
+    this.productMatch,
+    this.productMatchLoading = false,
+    this.productMatchError,
   });
 
   final String imagePath;
@@ -26,6 +31,10 @@ class LabelReadDialogBody extends StatelessWidget {
 
   /// When `false`, skips the camera preview block (e.g. Whisper voice transcript).
   final bool showCapturedPreview;
+
+  final ProductMatchResult? productMatch;
+  final bool productMatchLoading;
+  final String? productMatchError;
 
   @override
   Widget build(BuildContext context) {
@@ -68,6 +77,12 @@ class LabelReadDialogBody extends StatelessWidget {
             ),
           ),
         ),
+        if (productMatchLoading || productMatch != null || productMatchError != null)
+          ProductMatchPanel(
+            match: productMatch,
+            isLoading: productMatchLoading,
+            errorMessage: productMatchError,
+          ),
       ],
     );
   }

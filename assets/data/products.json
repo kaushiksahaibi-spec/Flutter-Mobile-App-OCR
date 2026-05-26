@@ -1,0 +1,467 @@
+[
+  {
+    "product_name": "Classmate Notebook A4",
+    "company_name": "ITC",
+    "quantity": "180 pages",
+    "store_location": "Aisle 1 – Stationery, Shelf A1",
+    "image_path": "classmate_notebook_a4.jpg"
+  },
+  {
+    "product_name": "Classmate Long Notebook",
+    "company_name": "ITC",
+    "quantity": "300 pages",
+    "store_location": "Aisle 1 – Stationery, Shelf A1",
+    "image_path": "classmate_long_notebook.jpg"
+  },
+  {
+    "product_name": "Navneet Notebook",
+    "company_name": "Navneet",
+    "quantity": "200 pages",
+    "store_location": "Aisle 1 – Stationery, Shelf A1",
+    "image_path": "navneet_notebook.jpg"
+  },
+  {
+    "product_name": "Nataraj Pencil",
+    "company_name": "Nataraj",
+    "quantity": "10 pencils pack",
+    "store_location": "Aisle 1 – Stationery, Shelf A2",
+    "image_path": "nataraj_pencil.jpg"
+  },
+  {
+    "product_name": "Apsara Platinum Pencil",
+    "company_name": "Hindustan Pencils",
+    "quantity": "10 pencils pack",
+    "store_location": "Aisle 1 – Stationery, Shelf A2",
+    "image_path": "apsara_platinum_pencil.jpg"
+  },
+  {
+    "product_name": "Cello Butterflow Pen",
+    "company_name": "Cello",
+    "quantity": "5 pens pack",
+    "store_location": "Aisle 1 – Stationery, Shelf A2",
+    "image_path": "cello_butterflow_pen.jpg"
+  },
+  {
+    "product_name": "Reynolds 045 Ball Pen",
+    "company_name": "Reynolds",
+    "quantity": "10 pens pack",
+    "store_location": "Aisle 1 – Stationery, Shelf A2",
+    "image_path": "reynolds_045_ball_pen.jpg"
+  },
+  {
+    "product_name": "Pilot V7 Pen",
+    "company_name": "Pilot",
+    "quantity": "1 pen",
+    "store_location": "Aisle 1 – Stationery, Shelf A2",
+    "image_path": "pilot_v7_pen.jpg"
+  },
+  {
+    "product_name": "Camlin Geometry Box",
+    "company_name": "Camlin",
+    "quantity": "1 box",
+    "store_location": "Aisle 1 – Stationery, Shelf A3",
+    "image_path": "camlin_geometry_box.jpg"
+  },
+  {
+    "product_name": "Faber Castell Eraser",
+    "company_name": "Faber Castell",
+    "quantity": "2 erasers pack",
+    "store_location": "Aisle 1 – Stationery, Shelf A3",
+    "image_path": "faber_castell_eraser.jpg"
+  },
+  {
+    "product_name": "Kangaro Stapler",
+    "company_name": "Kangaro",
+    "quantity": "1 piece",
+    "store_location": "Aisle 1 – Stationery, Shelf A3",
+    "image_path": "kangaro_stapler.jpg"
+  },
+  {
+    "product_name": "Kangaro Stapler Pins",
+    "company_name": "Kangaro",
+    "quantity": "1000 pins",
+    "store_location": "Aisle 1 – Stationery, Shelf A3",
+    "image_path": "kangaro_stapler_pins.jpg"
+  },
+  {
+    "product_name": "Pidilite Fevicol MR",
+    "company_name": "Pidilite",
+    "quantity": "100 g",
+    "store_location": "Aisle 1 – Stationery, Shelf A3",
+    "image_path": "pidilite_fevicol_mr.jpg"
+  },
+  {
+    "product_name": "Camlin Wax Crayons",
+    "company_name": "Camlin",
+    "quantity": "24 shades",
+    "store_location": "Aisle 1 – Stationery, Shelf A4",
+    "image_path": "camlin_wax_crayons.jpg"
+  },
+  {
+    "product_name": "Maped Scale",
+    "company_name": "Maped",
+    "quantity": "30 cm",
+    "store_location": "Aisle 1 – Stationery, Shelf A4",
+    "image_path": "maped_scale.jpg"
+  },
+  {
+    "product_name": "Doms Sketch Pen",
+    "company_name": "Doms",
+    "quantity": "12 colors",
+    "store_location": "Aisle 1 – Stationery, Shelf A4",
+    "image_path": "doms_sketch_pen.jpg"
+  },
+  {
+    "product_name": "JK Copier Paper A4",
+    "company_name": "JK Paper",
+    "quantity": "500 sheets",
+    "store_location": "Aisle 1 – Stationery, Shelf B1",
+    "image_path": "jk_copier_paper_a4.jpg"
+  },
+  {
+    "product_name": "Oddy File Folder",
+    "company_name": "Oddy",
+    "quantity": "1 piece",
+    "store_location": "Aisle 1 – Stationery, Shelf B1",
+    "image_path": "oddy_file_folder.jpg"
+  },
+  {
+    "product_name": "Solo Office Register",
+    "company_name": "Solo",
+    "quantity": "400 pages",
+    "store_location": "Aisle 1 – Stationery, Shelf B1",
+    "image_path": "solo_office_register.jpg"
+  },
+  {
+    "product_name": "Lux Soap",
+    "company_name": "HUL",
+    "quantity": "150 g",
+    "store_location": "Aisle 2 – Personal Care, Shelf A1",
+    "image_path": "lux_soap.jpg"
+  },
+  {
+    "product_name": "Lifebuoy Soap",
+    "company_name": "HUL",
+    "quantity": "125 g",
+    "store_location": "Aisle 2 – Personal Care, Shelf A1",
+    "image_path": "lifebuoy_soap.jpg"
+  },
+  {
+    "product_name": "Dettol Soap",
+    "company_name": "Dettol",
+    "quantity": "125 g",
+    "store_location": "Aisle 2 – Personal Care, Shelf A1",
+    "image_path": "dettol_soap.jpg"
+  },
+  {
+    "product_name": "Dove Cream Beauty Bathing Bar",
+    "company_name": "Dove",
+    "quantity": "100 g",
+    "store_location": "Aisle 2 – Personal Care, Shelf A1",
+    "image_path": "dove_cream_beauty_bathing_bar.jpg"
+  },
+  {
+    "product_name": "Santoor Soap",
+    "company_name": "Wipro",
+    "quantity": "150 g",
+    "store_location": "Aisle 2 – Personal Care, Shelf A1",
+    "image_path": "santoor_soap.jpg"
+  },
+  {
+    "product_name": "Clinic Plus Shampoo",
+    "company_name": "HUL",
+    "quantity": "340 ml",
+    "store_location": "Aisle 2 – Personal Care, Shelf A2",
+    "image_path": "clinic_plus_shampoo.jpg"
+  },
+  {
+    "product_name": "Head & Shoulders Shampoo",
+    "company_name": "P&G",
+    "quantity": "340 ml",
+    "store_location": "Aisle 2 – Personal Care, Shelf A2",
+    "image_path": "head_and_shoulders_shampoo.jpg"
+  },
+  {
+    "product_name": "Pantene Shampoo",
+    "company_name": "P&G",
+    "quantity": "180 ml",
+    "store_location": "Aisle 2 – Personal Care, Shelf A2",
+    "image_path": "pantene_shampoo.jpg"
+  },
+  {
+    "product_name": "Tresemme Keratin Shampoo",
+    "company_name": "Tresemme",
+    "quantity": "580 ml",
+    "store_location": "Aisle 2 – Personal Care, Shelf A2",
+    "image_path": "tresemme_keratin_shampoo.jpg"
+  },
+  {
+    "product_name": "Dabur Amla Hair Oil",
+    "company_name": "Dabur",
+    "quantity": "275 ml",
+    "store_location": "Aisle 2 – Personal Care, Shelf A3",
+    "image_path": "dabur_amla_hair_oil.jpg"
+  },
+  {
+    "product_name": "Parachute Coconut Oil",
+    "company_name": "Marico",
+    "quantity": "500 ml",
+    "store_location": "Aisle 2 – Personal Care, Shelf A3",
+    "image_path": "parachute_coconut_oil.jpg"
+  },
+  {
+    "product_name": "Colgate Strong Teeth Toothpaste",
+    "company_name": "Colgate",
+    "quantity": "200 g",
+    "store_location": "Aisle 2 – Personal Care, Shelf B1",
+    "image_path": "colgate_strong_teeth_toothpaste.jpg"
+  },
+  {
+    "product_name": "Pepsodent Toothpaste",
+    "company_name": "HUL",
+    "quantity": "150 g",
+    "store_location": "Aisle 2 – Personal Care, Shelf B1",
+    "image_path": "pepsodent_toothpaste.jpg"
+  },
+  {
+    "product_name": "Closeup Toothpaste",
+    "company_name": "HUL",
+    "quantity": "150 g",
+    "store_location": "Aisle 2 – Personal Care, Shelf B1",
+    "image_path": "closeup_toothpaste.jpg"
+  },
+  {
+    "product_name": "Sensodyne Toothpaste",
+    "company_name": "GSK",
+    "quantity": "100 g",
+    "store_location": "Aisle 2 – Personal Care, Shelf B1",
+    "image_path": "sensodyne_toothpaste.jpg"
+  },
+  {
+    "product_name": "Harpic Toilet Cleaner",
+    "company_name": "Reckitt",
+    "quantity": "1 L",
+    "store_location": "Aisle 2 – Personal Care, Shelf B2",
+    "image_path": "harpic_toilet_cleaner.jpg"
+  },
+  {
+    "product_name": "Lizol Floor Cleaner",
+    "company_name": "Reckitt",
+    "quantity": "2 L",
+    "store_location": "Aisle 3 – Home Care, Shelf A1",
+    "image_path": "lizol_floor_cleaner.jpg"
+  },
+  {
+    "product_name": "Surf Excel Easy Wash",
+    "company_name": "HUL",
+    "quantity": "1 kg",
+    "store_location": "Aisle 3 – Home Care, Shelf A2",
+    "image_path": "surf_excel_easy_wash.jpg"
+  },
+  {
+    "product_name": "Ariel Detergent Powder",
+    "company_name": "P&G",
+    "quantity": "2 kg",
+    "store_location": "Aisle 3 – Home Care, Shelf A2",
+    "image_path": "ariel_detergent_powder.jpg"
+  },
+  {
+    "product_name": "Wheel Detergent Powder",
+    "company_name": "HUL",
+    "quantity": "1 kg",
+    "store_location": "Aisle 3 – Home Care, Shelf A2",
+    "image_path": "wheel_detergent_powder.jpg"
+  },
+  {
+    "product_name": "Vim Dishwash Bar",
+    "company_name": "HUL",
+    "quantity": "200 g",
+    "store_location": "Aisle 3 – Home Care, Shelf A3",
+    "image_path": "vim_dishwash_bar.jpg"
+  },
+  {
+    "product_name": "Fortune Basmati Rice",
+    "company_name": "Adani Wilmar",
+    "quantity": "5 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf A1",
+    "image_path": "fortune_basmati_rice.jpg"
+  },
+  {
+    "product_name": "Daawat Rozana Rice",
+    "company_name": "LT Foods",
+    "quantity": "10 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf A1",
+    "image_path": "daawat_rozana_rice.jpg"
+  },
+  {
+    "product_name": "India Gate Basmati Rice",
+    "company_name": "KRBL",
+    "quantity": "5 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf A1",
+    "image_path": "india_gate_basmati_rice.jpg"
+  },
+  {
+    "product_name": "Aashirvaad Atta",
+    "company_name": "ITC",
+    "quantity": "10 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf A2",
+    "image_path": "aashirvaad_atta.jpg"
+  },
+  {
+    "product_name": "Pillsbury Chakki Fresh Atta",
+    "company_name": "Pillsbury",
+    "quantity": "5 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf A2",
+    "image_path": "pillsbury_chakki_fresh_atta.jpg"
+  },
+  {
+    "product_name": "Fortune Chakki Fresh Atta",
+    "company_name": "Adani Wilmar",
+    "quantity": "10 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf A2",
+    "image_path": "fortune_chakki_fresh_atta.jpg"
+  },
+  {
+    "product_name": "Tata Sampann Toor Dal",
+    "company_name": "Tata",
+    "quantity": "1 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf B1",
+    "image_path": "tata_sampann_toor_dal.jpg"
+  },
+  {
+    "product_name": "Fortune Moong Dal",
+    "company_name": "Adani Wilmar",
+    "quantity": "1 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf B1",
+    "image_path": "fortune_moong_dal.jpg"
+  },
+  {
+    "product_name": "24 Mantra Organic Chana Dal",
+    "company_name": "24 Mantra",
+    "quantity": "1 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf B1",
+    "image_path": "24_mantra_organic_chana_dal.jpg"
+  },
+  {
+    "product_name": "Tata Salt",
+    "company_name": "Tata",
+    "quantity": "1 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf B2",
+    "image_path": "tata_salt.jpg"
+  },
+  {
+    "product_name": "Aashirvaad Iodized Salt",
+    "company_name": "ITC",
+    "quantity": "1 kg",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf B2",
+    "image_path": "aashirvaad_iodized_salt.jpg"
+  },
+  {
+    "product_name": "Fortune Sunlite Refined Oil",
+    "company_name": "Adani Wilmar",
+    "quantity": "1 L",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf C1",
+    "image_path": "fortune_sunlite_refined_oil.jpg"
+  },
+  {
+    "product_name": "Saffola Gold Oil",
+    "company_name": "Marico",
+    "quantity": "1 L",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf C1",
+    "image_path": "saffola_gold_oil.jpg"
+  },
+  {
+    "product_name": "Dhara Mustard Oil",
+    "company_name": "Mother Dairy",
+    "quantity": "1 L",
+    "store_location": "Aisle 4 – Food & Grocery, Shelf C1",
+    "image_path": "dhara_mustard_oil.jpg"
+  },
+  {
+    "product_name": "Tata Tea Gold",
+    "company_name": "Tata Consumer",
+    "quantity": "1 kg",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf A1",
+    "image_path": "tata_tea_gold.jpg"
+  },
+  {
+    "product_name": "Brooke Bond Red Label Tea",
+    "company_name": "HUL",
+    "quantity": "500 g",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf A1",
+    "image_path": "brooke_bond_red_label_tea.jpg"
+  },
+  {
+    "product_name": "Nescafe Classic Coffee",
+    "company_name": "Nestle",
+    "quantity": "100 g",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf A2",
+    "image_path": "nescafe_classic_coffee.jpg"
+  },
+  {
+    "product_name": "Bru Instant Coffee",
+    "company_name": "HUL",
+    "quantity": "200 g",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf A2",
+    "image_path": "bru_instant_coffee.jpg"
+  },
+  {
+    "product_name": "Maggi 2-Minute Noodles",
+    "company_name": "Nestle",
+    "quantity": "12 pack",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf B1",
+    "image_path": "maggi_2_minute_noodles.jpg"
+  },
+  {
+    "product_name": "Yippee Noodles",
+    "company_name": "ITC",
+    "quantity": "6 pack",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf B1",
+    "image_path": "yippee_noodles.jpg"
+  },
+  {
+    "product_name": "Kissan Tomato Ketchup",
+    "company_name": "HUL",
+    "quantity": "950 g",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf B2",
+    "image_path": "kissan_tomato_ketchup.jpg"
+  },
+  {
+    "product_name": "Good Knight Flash",
+    "company_name": "Godrej",
+    "quantity": "45ml",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf B2",
+    "image_path": "Godrej Good Knight Flash 45ml.jpg"
+  }
+  ,
+  {
+    "product_name": "Stamp Pad Colour Violet",
+    "company_name": "Faber Castell",
+    "quantity": "",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf B2",
+    "image_path": "Stamp Pad Faber Castell Colour Violet.jpg"
+  }
+  ,
+  {
+    "product_name": "Colin Glass Multisurface Cleaner",
+    "company_name": "Colin",
+    "quantity": "500ml",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf B2",
+    "image_path": "Colin Glass Multisurface Cleaner 500ml.jpg"
+  }
+  ,
+  {
+    "product_name": "Herbal Body Oil Sandal",
+    "company_name": "Keo Karpin",
+    "quantity": "300ml",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf B2",
+    "image_path": "Herbal Body Oil Sandal Keo Karpin 300ml.jpg"
+  },
+  {
+    "product_name": "Fevi Kwik",
+    "company_name": "Pidilite",
+    "quantity": "2gm",
+    "store_location": "Aisle 5 – Beverages & Instant Food, Shelf B2",
+    "image_path": "Fevi Kwik Pidilite 2gm.jpg"
+  }
+]
