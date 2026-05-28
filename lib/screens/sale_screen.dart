@@ -21,6 +21,7 @@ import 'package:label_scanner/services/auto_capture_gate.dart';
 import 'package:label_scanner/services/camera_mlkit_input.dart';
 import 'package:label_scanner/services/ocr_raw_text_builder.dart';
 import 'package:label_scanner/services/product_match_service.dart';
+import 'package:label_scanner/services/product_speech_service.dart';
 import 'package:label_scanner/services/spoken_quantity_parser.dart';
 import 'package:label_scanner/theme/my_trade_theme.dart';
 import 'package:label_scanner/widgets/powered_by_footer.dart';
@@ -107,6 +108,9 @@ class _SaleScreenState extends State<SaleScreen> {
     super.initState();
     _recognizer = TextRecognizer(script: TextRecognitionScript.latin);
     unawaited(_setupCamera());
+    // Pre-warm the offline Vosk engine (Phase 1 – product name).
+    unawaited(ProductSpeechService.instance.initialize());
+    // Pre-warm speech_to_text engine (Phase 2 – quantity).
     unawaited(_initSpeech());
   }
 
@@ -143,6 +147,8 @@ class _SaleScreenState extends State<SaleScreen> {
     try { await _stopStream(); } catch (_) {}
     try { await _camCtrl?.dispose(); } catch (_) {}
     try { await _recognizer?.close(); } catch (_) {}
+    // Stop the Vosk mic session if Phase 1 is still active.
+    try { await ProductSpeechService.instance.stopListening(); } catch (_) {}
     try {
       if (_speech.isListening) await _speech.cancel();
     } catch (_) {}
@@ -421,7 +427,7 @@ class _SaleScreenState extends State<SaleScreen> {
       _cameraVisible = false;
       _phase = _Phase.speakInput;
     });
-    unawaited(_startSTT(purpose: _SttPurpose.speakProductName));
+    unawaited(_startVoskPhase1());
   }
 
   void _restartSpeakCycle() {
@@ -429,7 +435,7 @@ class _SaleScreenState extends State<SaleScreen> {
     _speakProductCtrl.clear();
     _qtyCtrl.clear();
     _pendingProduct = null;
-    unawaited(_startSTT(purpose: _SttPurpose.speakProductName));
+    unawaited(_startVoskPhase1());
   }
 
   Future<void> _cancelSpeakQuantityListening() async {
@@ -589,6 +595,67 @@ class _SaleScreenState extends State<SaleScreen> {
       case _SttPurpose.quantityOnly:
         return _Phase.inputQuantity;
     }
+  }
+
+  // ── Phase 1: Vosk product-name recognition ──────────────────────────────
+
+  /// Starts the Vosk offline ASR engine to listen for a product name.
+  ///
+  /// - Grammar-restricted: the engine can only hear phrases from the
+  ///   pre-loaded product catalog vocabulary.
+  /// - The first final result fires [_applySpeakProductSTTResult] immediately.
+  /// - A 6-second timeout fires the same handler if no speech is detected.
+  /// - Phase 2 (quantity) continues to use [speech_to_text] unchanged.
+  Future<void> _startVoskPhase1() async {
+    if (_phase != _Phase.speakInput || !mounted || _sttListening) return;
+
+    _sttPurpose = _SttPurpose.speakProductName;
+    _lastSttRaw = '';
+    final sessionId = ++_sttSessionId;
+    setState(() => _sttListening = true);
+
+    // Ensure Vosk is ready; re-initialize if a previous run failed.
+    if (!ProductSpeechService.instance.isInitialized) {
+      await ProductSpeechService.instance.initialize();
+    }
+    if (!ProductSpeechService.instance.isInitialized || !mounted) {
+      setState(() => _sttListening = false);
+      return;
+    }
+
+    final micStatus = await Permission.microphone.request();
+    if (!micStatus.isGranted) {
+      if (mounted) setState(() => _sttListening = false);
+      return;
+    }
+
+    // Guard: prevents double-applying results if both the timer and onResult
+    // fire at the same instant.
+    bool resultConsumed = false;
+
+    Future<void> applyResult(String raw) async {
+      if (resultConsumed || sessionId != _sttSessionId || !mounted) return;
+      resultConsumed = true;
+      _sttTimer?.cancel();
+      _sttTimer = null;
+      await ProductSpeechService.instance.stopListening();
+      _lastSttRaw = raw;
+      if (mounted) unawaited(_applySpeakProductSTTResult());
+    }
+
+    await ProductSpeechService.instance.startListening(
+      onResult: (raw) => unawaited(applyResult(raw)),
+      onError: () {
+        if (sessionId != _sttSessionId || !mounted) return;
+        setState(() => _sttListening = false);
+      },
+    );
+
+    // Fallback timeout — apply whatever partial was heard (or empty → idle).
+    _sttTimer?.cancel();
+    _sttTimer = Timer(_speakProductListenDuration, () {
+      unawaited(applyResult(_lastSttRaw));
+    });
   }
 
   Future<void> _scheduleSpeakQuantityListening() async {
@@ -793,6 +860,14 @@ class _SaleScreenState extends State<SaleScreen> {
     _sttTimer = null;
     _sttSessionId++;
 
+    // If Phase 1 (Vosk) was active, stop it.
+    if (_sttPurpose == _SttPurpose.speakProductName) {
+      try {
+        await ProductSpeechService.instance.stopListening();
+      } catch (_) {}
+    }
+
+    // Stop speech_to_text for Phase 2 / quantityOnly.
     try {
       if (_speech.isListening) {
         if (useCancel) {
